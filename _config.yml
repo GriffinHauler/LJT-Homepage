@@ -4,8 +4,8 @@ title                    : "Junteng Liu"
 title_separator          : "-"
 name                     : "Junteng Liu"
 description              : "Junteng Liu's academic portfolio"
-url                      : "https://griffinhauler.github.io/LJT-Homepage"
-baseurl                  : ""
+url                      : "https://griffinhauler.github.io"
+baseurl                  : "/LJT-Homepage"
 repository               : "GriffinHauler/LJT-Homepage"
 
 author:

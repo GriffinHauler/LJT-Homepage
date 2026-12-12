@@ -1,0 +1,44 @@
+name: Build verify
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.328.0
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "/LJT-Homepage"
+        env:
+          JEKYLL_ENV: production
+      - name: Verify key content in generated HTML
+        run: |
+          set -e
+          echo "== About page checks =="
+          grep -q "Junteng Liu" _site/index.html
+          grep -q "HKUST NLP Group" _site/index.html
+          grep -q "SynLogic" _site/index.html
+          grep -q "jliugi@connect.ust.hk" _site/index.html
+          echo "About page OK"
+          echo "== Publications page checks =="
+          grep -q "SynLogic" _site/publications/index.html
+          grep -q "C-Eval" _site/publications/index.html
+          grep -q "On the Perception Bottleneck" _site/publications/index.html
+          grep -q "In-Context Sharpness" _site/publications/index.html
+          grep -q "Composing Parameter-Efficient Modules" _site/publications/index.html
+          grep -q "On the Universal Truthfulness Hyperplane" _site/publications/index.html
+          echo "Publications page OK"
+          echo "== CV page checks =="
+          grep -q "Zhiyuan Honor Scholarship" _site/cv/index.html
+          grep -q "MINIMAX" _site/cv/index.html
+          grep -q "Shanghai AI Lab" _site/cv/index.html
+          echo "CV page OK"
+          echo "== Generated publication pages =="
+          ls _site/publication/
